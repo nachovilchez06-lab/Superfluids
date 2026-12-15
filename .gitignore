@@ -1,0 +1,26 @@
+# Data files - large binary simulation outputs
+data/simulation_outputs/**/*.npz
+data/simulation_outputs/**/*.txt
+
+# Python cache
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Jupyter notebooks checkpoints
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
