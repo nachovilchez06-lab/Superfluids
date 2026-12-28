@@ -84,13 +84,15 @@ def main():
     # ===========================================================
     # 7. GUARDADO DE DATOS EN LA CARPETA ESPECIFICADA
     # ===========================================================
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    output_dir = os.path.join(BASE_DIR, "Simulation data")
+    output_dir = os.path.join(
+        ROOT_DIR,
+        "data", "simulation_outputs", "quantum", "solitons", "paper"
+    )
     os.makedirs(output_dir, exist_ok=True)
     file_path = os.path.join(output_dir, "stablesoliton1.npz")
 
     print(f"Guardando datos en '{file_path}'...")
-    np.savez_compressed(
+    np.savez(
     file_path,
     psi=np.array(psi_list),
     times=np.array(times),

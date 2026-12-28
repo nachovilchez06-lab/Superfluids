@@ -1,9 +1,23 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
+import os
 
-with open("problemaNcuerpos.txt") as f:
-    exec(f.read(), globals())
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "previous_nbody")
+data = np.load(os.path.join(DATA_DIR, "problemaNcuerpos.npz"))
+
+t = data["t"]
+N = int(data["N"])
+D = int(data["D"])
+animate = bool(data["animate"])
+dpi = int(data["dpi"])
+frame_step = int(data["frame_step"])
+trail = int(data["trail"])
+
+X = data["X"]
+Y = data["Y"]
+Z = data["Z"]
 
 
 if animate and D >= 3:

@@ -1,4 +1,5 @@
 import os
+import sys
 import matplotlib
 matplotlib.use('TkAgg')  # Evita la apertura de ventanas gráficas
 import matplotlib.pyplot as plt
@@ -10,9 +11,12 @@ from src.tools.animation2db import WavePacketAnimator
 
 def cargar_y_animar():
     # Cargar el archivo comprimido
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    sys.path.insert(0, ROOT_DIR)
+
+    DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "quantum", "vortices")
     print("Cargando datos desde el archivo .npz...")
-    ruta = os.path.join(BASE_DIR, "Vortices", "vortixes_free4.npz")  # Ajusta la ruta según tu estructura de carpetas
+    ruta = os.path.join(DATA_DIR, "vort_realdipolefreeanti.npz")
     data = np.load(ruta)
     
     psi_array = data["psi_snaps"]       # Forma: (num_steps+1, Nx, Ny)

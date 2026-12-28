@@ -1,5 +1,6 @@
 # Visualización de la simulación del solitón con delta en anillo
 import os
+import sys
 import numpy as np
 from src.tools.grids import Grid2D
 from src.tools.wavefunction import WaveFunction2D
@@ -7,9 +8,12 @@ from src.tools.potentials import FreePotential2D
 from src.tools.animation2d import WavePacketAnimator
 
 
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+sys.path.insert(0, ROOT_DIR)
+
+
 def cargar_y_animar():
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    ruta = os.path.normpath(os.path.join(BASE_DIR, "..", "Simulation data", "delta_soliton.npz"))
+    ruta = os.path.join(ROOT_DIR, "data", "simulation_outputs", "quantum", "solitons", "paper", "delta_soliton.npz")
 
     print(f"Cargando datos desde '{ruta}'...")
     data = np.load(ruta)

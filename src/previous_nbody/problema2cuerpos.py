@@ -1,9 +1,23 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
+import os
 
-with open("2cuerpos.txt") as file:
-    exec(file.read(), globals())
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "previous_nbody")
+data = np.load(os.path.join(DATA_DIR, "2cuerpos.npz"))
+
+t = data["t"]
+x1_traj = data["x1_traj"]
+y1_traj = data["y1_traj"]
+z1_traj = data["z1_traj"]
+x2_traj = data["x2_traj"]
+y2_traj = data["y2_traj"]
+z2_traj = data["z2_traj"]
+animate = bool(data["animate"])
+dpi = int(data["dpi"])
+frame_step = int(data["frame_step"])
+trail = int(data["trail"])
 
 
 

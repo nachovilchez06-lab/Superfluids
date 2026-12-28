@@ -1,4 +1,8 @@
 import os
+import sys
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+sys.path.insert(0, ROOT_DIR)
 
 import numpy as np
 from src.tools.grids import Grid2D
@@ -9,7 +13,7 @@ from src.tools.animation2db import WavePacketAnimator
 def cargar_y_animar():
     # Cargar el archivo comprimido
     print("Cargando datos desde el archivo .npz...")
-    ruta = os.path.join("..","..", "Simulation data", "unstableoutsoliton1.npz")  # Ajusta la ruta según tu estructura de carpetas
+    ruta = os.path.join(ROOT_DIR, "data", "simulation_outputs", "quantum", "solitons", "paper", "unstableoutsoliton1.npz")
     data = np.load(ruta)
     
     psi_array = data["psi"]       # Forma: (num_steps+1, Nx, Ny)

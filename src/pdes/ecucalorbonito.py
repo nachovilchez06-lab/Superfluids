@@ -1,3 +1,4 @@
+import os
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
@@ -5,8 +6,14 @@ from matplotlib.collections import LineCollection
 import matplotlib.colors as mcolors
 from mpl_toolkits.mplot3d import Axes3D
 
-with open("ecucalor_diffin.txt", "r", encoding="utf-8") as f:
-    exec(f.read(), globals())
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "pdes")
+
+# ── leer simulación desde .npz ───────────────────────────────────────────
+data = np.load(os.path.join(DATA_DIR, "ecucalor_diffin.npz"))
+t = data["t"]
+x = data["x"]
+U = data["U"]
 
 
 # de esos frames coger 300 repartidos uniformemente

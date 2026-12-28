@@ -1,6 +1,7 @@
  # Animacion, promedio, factor de estructura y espacio-tiempo para una Gamma elegida
 
 import os
+import sys
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -23,10 +24,12 @@ NOMBRE_REF = "oscuro_Gamma_0e+00_osc.npz"
 
 GAMMA = 0.01
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-carpeta = os.path.join(BASE_DIR, "Simulation data")
-ruta = os.path.join(carpeta, NOMBRE)
-ruta_ref = os.path.join(carpeta, NOMBRE_REF)
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+sys.path.insert(0, ROOT_DIR)
+
+DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "quantum", "solitons", "noise")
+ruta = os.path.join(DATA_DIR, NOMBRE)
+ruta_ref = os.path.join(DATA_DIR, NOMBRE_REF)
 
 print("Ruta:", ruta, "| Existe:", os.path.exists(ruta))
 print("Ruta referencia:", ruta_ref, "| Existe:", os.path.exists(ruta_ref))

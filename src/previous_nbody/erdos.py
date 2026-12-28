@@ -1,9 +1,14 @@
 import numpy as np
 import matplotlib.pyplot as plt
+import os
 
 
-with open("redcompleja.txt","r",encoding="utf-8") as f:
-    exec(f.read(),globals())
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "previous_nbody")
+data = np.load(os.path.join(DATA_DIR, "redcompleja.npz"))
+
+sigma = data["sigma"]
+Rf = data["Rf"]
 
 
 

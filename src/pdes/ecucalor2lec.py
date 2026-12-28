@@ -1,12 +1,18 @@
+import os
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.animation as animation
 import matplotlib.colors as mcolors
 from mpl_toolkits.mplot3d import Axes3D
 
-# ── leer simulación ───────────────────────────────────────────
-with open("ecucalor2.txt", "r", encoding="utf-8") as f:
-    exec(f.read(), globals())
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "pdes")
+
+# ── leer simulación desde .npz ───────────────────────────────────────────
+data = np.load(os.path.join(DATA_DIR, "ecucalor2.npz"))
+t = data["t"]
+x = data["x"]
+U = data["U"]
 
 # ── Submuestreo ───────────────────────────────────────────────
 N_SURF = 80

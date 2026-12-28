@@ -11,7 +11,9 @@ from matplotlib import animation
 # -----------------------------------------------------------
 # Lectura del npz
 # -----------------------------------------------------------
-ruta = os.path.join("..", "Simulation data", "schro_lineal_v2.0_g0.0_finito.npz")
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "quantum", "solitons", "linear")
+ruta = os.path.join(DATA_DIR, "schro_lineal_g0.0_finito.npz")
 d = np.load(ruta)
 x, t, psi, V = d["x"], d["t"], d["psi"], d["V"]
 g, L = float(d["g"]), float(d["L"])

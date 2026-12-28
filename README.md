@@ -1,182 +1,265 @@
-# Superfluidos Phyton — Simulation Project
+# Superfluidos Phyton — Investigación
 
-Research codebase for superfluid dynamics, quantum simulations, and PDE solvers.
+Simulaciones numéricas en Python de física cuántica y clásica: superfluidos (modelo de dos fluidos de Landau), vórtices cuánticos, solitones de la ecuación de Schrödinger no lineal, espetro de Bogoliubov, fluidos clásicos (Burgers, convección, difusión), ecuaciones de calor y problemas N-body.
 
-## Structure
+## Índice
+
+1. [Estructura del repositorio](#estructura-del-repositorio)
+2. [Requisitos e instalación](#requisitos-e-instalación)
+3. [Descripción por módulos](#descripción-por-módulos)
+4. [Guardado de datos: `np.savez` sin compresión](#guardado-de-datos-npsavez-sin-compresión)
+5. [Ejecución](#ejecución)
+6. [Notas técnicas](#notas-técnicas)
+
+---
+
+## Estructura del repositorio
 
 ```
-.
-├── data/                      # Simulation output data (gitignored)
+Superfluidos Phyton/
+├── README.md
+├── pyproject.toml
+├── uv.lock
+├── .gitignore
+├── .python-version
+├── data/
 │   └── simulation_outputs/
-│       ├── fluids/            # Burgers, convection, diffusion data
-│       ├── quantum/
-│       │   ├── solitons/      # Bright/dark solitons, noise studies
-│       │   │   ├── noise/     # Noise simulation data
-│       │   ├── vortices/      # Vortex dipole/single data
-│       │   ├── bogoliubov/    # Bogoliubov spectrum data
-│       │   └── superfluids_ns/# Navier-Stokes superfluid data
-│       ├── pdes/              # Heat equation data
-│       └── previous_nbody/    # N-body simulation data
-│
-├── src/                       # Source code
-│   ├── fluids/                # Classical fluid simulations
-│   │   ├── burgers_1D.py
-│   │   ├── Burgers2D.py
-│   │   ├── burger2Dvect.py
-│   │   ├── convection_1D.py
-│   │   ├── convection_nonlinear_1D.py
-│   │   ├── conveccion2D.py
-│   │   ├── conveccion2Dnonlinear.py
-│   │   ├── difusion1D.py
-│   │   └── difusion2D.py
-│   │
-│   ├── pdes/                  # PDE solvers (heat equation)
-│   │   ├── ecucalor2.py
-│   │   ├── ecucalor2D.py
-│   │   ├── ecucalor3D.py
-│   │   └── ecucalorbonito.py
-│   │
-│   ├── previous_nbody/        # N-body gravitational simulations
-│   │   ├── problema2cuerpos.py
-│   │   ├── problema3cuerpos.py
-│   │   └── problemaNcuerpos.py
-│   │
-│   ├── quantum/               # Quantum simulations
-│   │   ├── bogoliubov/        # Bogoliubov theory
-│   │   ├── solitons/          # Nonlinear Schrödinger solitons
-│   │   │   ├── linear/        # Linear case (free, trapped, oscillator)
-│   │   │   ├── bright/        # Bright solitons
-│   │   │   ├── dark/          # Dark solitons
-│   │   │   ├── paper/         # Paper-specific generators/visualizations
-│   │   │   └── noise/         # Noise/perturbation studies
-│   │   ├── vortices/          # Vortex dynamics
-│   │   └── superfluids_ns/    # Two-fluid Navier-Stokes superfluid model
-│       ├── simulator.py   # Unified simulator (Euler 2-fluid, GP, bright soliton)
-│       ├── soliton_superfluid.py
-│       ├── model_two_fluids_particle.py
-│       └── dipole_vortical_navier_stokes.py
-│   │
-│   └── tools/                 # Shared utilities
-│       ├── animation1d.py
-│       ├── animation2db.py
-│       ├── animation2dcompleta.py
-│       ├── grids.py
-│       ├── hidrosolver.py
-│       ├── integradores.py
-│       ├── plots2D.py
-│       ├── potentials.py
-│       ├── quantum_turbulence.py  # Vortex tangles, Biot-Savart, QT diagnostics
-│       ├── spacetime_animator.py
-│       ├── splistepsfourier.py
-│       ├── strangstep.py
-│       ├── style.py
-│       └── wavefunction.py
-│
-├── figures/                   # Output plots, videos, images
-│   ├── *.png
-│   ├── *.mp4
-│   └── *.gif
-│
-└── extra/                     # Miscellaneous notebooks/data
-    ├── kg.ipynb
-    └── xolito-health.json
+│       ├── fluids/
+│       ├── pdes/
+│       ├── previous_nbody/
+│       └── quantum/
+├── figures/
+│   
+│   
+│   
+│      
+└── src/
+    ├── quantum/
+    │   ├── bogoliubov/
+    │   │   ├── bogoliubov.py
+    │   │   └── visualization_bogoliubov.py
+    │   ├── solitons/
+    │   │   ├── bright/
+    │   │   │   ├── schrobrillante_libre.py
+    │   │   │   └── schrobrillante_osc.py
+    │   │   ├── dark/
+    │   │   │   ├── schrooscuro_libre.py
+    │   │   │   └── schrooscuro_osc.py
+    │   │   ├── linear/
+    │   │   │   ├── schrolineal_finito.py
+    │   │   │   ├── schrolineal_libre.py
+    │   │   │   └── schrolineal_osc.py
+    │   │   ├── noise/
+    │   │   │   ├── casolibre_libre.py
+    │   │   │   ├── ruido_solbrillante_gaussbarrier.py
+    │   │   │   ├── ruido_solbrillante_libre.py
+    │   │   │   ├── ruido_solbrillante_osc.py
+    │   │   │   ├── ruido_solitonlibre_caja.py
+    │   │   │   ├── ruido_solitonlibre_libre_potential.py
+    │   │   │   ├── ruido_solitonlibre_oscilador.py
+    │   │   │   ├── ruido_soloscuro_gaussianbarrier.py
+    │   │   │   ├── ruido_soloscuro_libre.py
+    │   │   │   └── ruido_soloscuro_oscilador.py
+    │   │   ├── nonlinearSchr1Dst.py
+    │   │   └── paper/
+    │   │       ├── breather_generator.py
+    │   │       ├── breather_visualization.py
+    │   │       ├── delta_dirac.py
+    │   │       ├── graf_N_vs_mu.py
+    │   │       ├── narrow_ring_model.py
+    │   │       ├── narrow_ring_sim_generator.py
+    │   │       ├── narrow_ring_visualization.py
+    │   │       ├── stable_soliton_generator_1.py
+    │   │       ├── stationarysoliton_1.py
+    │   │       ├── unstable_out_soliton_generator.py
+    │   │       ├── unstable_soliton_2d_radial.py
+    │   │       ├── visualization_stable_soliton_2d.py
+    │   │       ├── visualization_unstable_out_soliton_2d.py
+    │   │       └── visualization_unstable_soliton_2d.py
+    │   ├── superfluids_ns/
+    │   │   ├── landau normal.py
+    │   │   ├── phy.py
+    │   │   ├── phy2.py
+    │   │   ├── resultados.py
+    │   │   ├── resultados_normal.py
+    │   │   ├── resultados_normalj.py
+    │   │   ├── simulador.py
+    │   │   └── figures/
+    │   │       ├── landau normal_problema1_espaciotiempo.png
+    │   │       ├── landau normal_problema1_parte_normal.mp4
+    │   │       ├── landau normal_problema2_3x3.mp4
+    │   │       ├── landau normal_problema2_espaciotiempo.png
+    │   │       ├── landau normalv1.mp4
+    │   │       ├── landau normalv2.mp4
+    │   │       ├── superfluidvortices_NS_pypde_3x3.mp4
+    │   │       └── superfluidvortices_NS_pypde_espaciotiempo.png
+    │   └── vortices/
+    │       ├── single_vortex.py
+    │       ├── vort_dipole.py
+    │       ├── vort_libre.py
+    │       ├── vort_oscillator.py
+    │       ├── vort_oscillator_angular.py
+    │       └── vortix_dipole.py
+    ├── fluids/
+    │   ├── __init__.py
+    │   ├── burger2Dvect.py
+    │   ├── burgers_1D.py
+    │   ├── Burgers2D.py
+    │   ├── conveccion2D.py
+    │   ├── conveccion2Dnonlinear.py
+    │   ├── convection_1D.py
+    │   ├── convection_nonlinear_1D.py
+    │   ├── difusion1D.py
+    │   └── difusion2D.py
+    ├── pdes/
+    │   ├── __init__.py
+    │   ├── ecucalor2.py
+    │   ├── ecucalor2D.py
+    │   ├── ecucalor3D.py
+    │   └── ecucalorbonito.py
+    ├── previous_nbody/
+    │   ├── __init__.py
+    │   ├── armonico.py
+    │   ├── atractorLorentz.py
+    │   ├── erdos.py
+    │   ├── problema2cuerpos.py
+    │   ├── problema3cuerpos.py
+    │   ├── problemaNcuerpos.py
+    │   └── transformada.py
+    └── tools/
+        ├── __init__.py
+        ├── animation1d.py
+        ├── animation2db.py
+        ├── animation2dcompleta.py
+        ├── grids.py
+        ├── hidrosolver.py
+        ├── integradores.py
+        ├── landau_solver.py
+        ├── plots2D.py
+        ├── potentials.py
+        ├── spacetime_animator.py
+        ├── splistepsfourier.py
+        ├── strangstep.py
+        └── wavefunction.py
 ```
 
-## Key Modules
 
-| Module | Purpose |
-|--------|---------|
-| `src/fluids/` | Classical PDEs: Burgers, convection, diffusion |
-| `src/pdes/` | Heat equation solvers (1D/2D/3D) |
-| `src/quantum/solitons/` | NLS solitons: bright, dark, breathers, noise studies |
-| `src/quantum/vortices/` | Quantum vortex dynamics |
-| `src/quantum/superfluids_ns/` | Two-fluid Navier-Stokes for superfluids + QT (unified `simulator.py`) |
-| `src/quantum/bogoliubov/` | Bogoliubov excitation spectrum |
-| `src/tools/` | Reusable numerics: integrators, grids, Fourier tools, plotting |
-| `src/tools/quantum_turbulence.py` | Quantum turbulence: vortex tangles, Biot-Savart, energy spectra, diagnostics |
 
-## Data
 
-Large `.npz` simulation outputs are in `data/simulation_outputs/` and **gitignored**. To regenerate, run the corresponding simulation scripts in `src/`.
+---
 
-## Getting Started
+## Requisitos e instalación
+
+Python >= 3.12. Las dependencias están declaradas en `pyproject.toml`:
+
+```
+cupy-cuda12x>=14.3.0
+cython>=3.3.2
+dedalus>=3.0.5
+h5py>=3.16.0
+matplotlib>=3.11.2
+mpi4py>=4.1.2
+numpy>=2.5.5
+pandas>=3.1.2
+pyfftw>=0.15.1
+scipy>=1.18.1
+setuptools>=84.2.1
+wheel>=0.48.0
+```
+
+Instalación recomendada con **uv**:
 
 ```bash
-# Create virtual environment
-python -m venv .venv
-source .venv/bin/activate  # or .venv\Scripts\activate on Windows
-
-# Install dependencies
-pip install numpy scipy matplotlib
-
-# Run unified superfluid simulator (2D models)
-python -m src.quantum.superfluids_ns.simulator vortex_dipole 50.0
-python -m src.quantum.superfluids_ns.simulator bright_soliton 50.0
-python -m src.quantum.superfluids_ns.simulator gp 10.0
-
-# Run 3D quantum turbulence simulations
-python -m src.quantum.superfluids_ns.simulator quantum_turbulence 1.0
-python -m src.quantum.superfluids_ns.simulator kolmogorov_turbulence 1.0
+uv sync
 ```
 
-### Programmatic Usage
+O con **pip**:
+
+```bash
+pip install -e .
+```
+
+El proyecto incluye un entorno virtual en `.venv/` (activar con `.venv\Scripts\activate` en Windows) y fija la versión de Python mediante `.python-version`.
+
+---
+
+## Descripción por módulos
+
+### `src/quantum/` — Física cuántica
+
+Contains the core quantum simulation modules:
+
+- **`bogoliubov/`**: cálculo del espetro de Bogoliubov de un superfluido y comparación entre frecuencias simuladas y teóricas.
+- **`solitons/`**: solitones de la ecuación de Schrödinger no lineal (Gross–Pitaevskii), organizados en:
+  - `bright/`: solitones brillantes (libres y en oscilador).
+  - `dark/`: solitones oscuros (libres y en oscilador).
+  - `linear/`: ecuación de Schrödinger lineal (libre, en caja finita y en oscilador).
+  - `noise/`: solitones con ruido, variantes brillante y oscura.
+  - `paper/`: generadores y visualizaciones asociados a artículos/publicaciones.
+  - `nonlinearSchr1Dst.py`: Schrödinger no lineal 1D.
+- **`superfluids_ns/`**: simulador del modelo de dos fluidos de Landau (componente normal + superfluido), con scripts de resultados y figuras/vídeos generados.
+- **`vortices/`**: vórtice simple, dipol de vórtices, vórtices libres y vórtices en oscilador (incluido oscilador angular).
+
+### `src/fluids/` — Fluidos clásicos
+
+Simulaciones de ecuación de Burgers, convección y difusión en 1D y 2D.
+
+### `src/pdes/` — Ecuaciones en derivadas parciales
+
+Ecuación de calor en 1D, 2D y 3D, más una versión con visualización mejorada (`ecucalorbonito.py`).
+
+### `src/previous_nbody/` — Problemas N-body
+
+Problemas de 2, 3 y N cuerpos, oscilador armónico y atractor de Lorentz.
+
+### `src/tools/` — Utilidades compartidas
+
+Módulos de apoyo usados por el resto del proyecto: construcción de redes/grillas (`grids.py`), solvers hidrodinámicos, integradores numéricos, solver de Landau, gráficos 2D, potenciales, función de onda, paso split por Fourier, paso de Strang, y animaciones 1D/2D/espacio-tiempo.
+
+---
+
+## Guardado de datos: `np.savez` sin compresión
+
+Todos los scripts de simulación guardan sus resultados en archivos `.npz` con **`np.savez` sin compresión**. Ningún archivo usa `np.savez_compressed`, de forma que los archivos se cargan rápido con `np.load` y es sencillo inspeccionar cada array.
+
+Ejemplo de lectura:
 
 ```python
-from src.quantum.superfluids_ns.simulator import (
-    SuperfluidSimulator, SimConfig, GridConfig, TimeConfig,
-    PhysicsConfig, OutputConfig,
-    make_vortex_dipole_sim, make_bright_soliton_sim, make_gp_sim,
-    make_quantum_turbulence_sim, make_kolmogorov_turbulence_sim
-)
+import numpy as np
 
-# Vortex dipole (Euler 2-fluid, 2D)
-sim = make_vortex_dipole_sim(Nx=256, Ny=256, T=50.0)
-sim.run()
+data = np.load("resultado.npz")
+for clave in data.files:
+    print(clave, data[clave].shape, data[clave].dtype)
 
-# Bright soliton (quasi-1D, 2D)
-sim = make_bright_soliton_sim(Nx=128, Ny=16, T=50.0)
-sim.run()
-
-# Gross-Pitaevskii (2D)
-sim = make_gp_sim(Nx=256, Ny=256, T=10.0)
-sim.run()
-
-# Quantum turbulence (3D Euler + vortex tangle)
-sim = make_quantum_turbulence_sim(
-    Nx=64, Ny=64, Nz=64,
-    Lx=32.0, Ly=32.0, Lz=32.0,
-    T=1.0, n_rings=50
-)
-sim.run()
-
-# Kolmogorov turbulence (3D, k^{-5/3} spectrum)
-sim = make_kolmogorov_turbulence_sim(
-    Nx=64, Ny=64, Nz=64,
-    Lx=32.0, Ly=32.0, Lz=32.0,
-    T=1.0, n_modes=100
-)
-sim.run()
-
-# Full config control
-config = SimConfig(
-    grid=GridConfig(Nx=256, Ny=256, Lx=40.0, Ly=40.0, dimension=2),
-    time=TimeConfig(dt=0.025, T=50.0),
-    physics=PhysicsConfig(g=1.0, n=1.0, d=8.0, omega=0.1),
-    output=OutputConfig(filename="my_sim.npz"),
-    model="vortex_dipole"
-)
-sim = SuperfluidSimulator(config)
-sim.run()
+psi = data["psi"]
 ```
 
-## Naming Conventions
+---
 
-- **Files**: `snake_case.py`
-- **Data**: descriptive names with parameters (e.g., `schro_oscuro_v2.0_g2.0_osc.npz`)
-- **Figures**: descriptive names matching simulation
+## Ejecución
 
-## Notes
+Cada módulo funciona como script independiente desde la raíz del proyecto:
 
-- Old directory names with spaces/special chars have been normalized
-- Duplicate `Vortices/Vortices/` folder removed
-- Typo `Previous numerical simulationss` → `previous_nbody`
+```bash
+python src/quantum/vortices/single_vortex.py
+python src/quantum/superfluids_ns/phy.py
+python src/quantum/solitons/bright/schrobrillante_libre.py
+python src/fluids/burgers_1D.py
+python src/pdes/ecucalor2D.py
+python src/previous_nbody/problema3cuerpos.py
+```
+
+Los scripts sueltos de `Quantum Simulations/` se lanzan directamente:
+
+```bash
+python "Quantum Simulations/Superfluids NS/simulador .py"
+```
+
+---
+
+## Notas técnicas
+
+- Las dependencias se gestionan con **uv** (`uv.lock`, `pyproject.toml`) y la versión de Python está fijada en `.python-version`.
+- Algunas simulaciones usan aceleración por GPU vía **CuPy** (`cupy-cuda12x`).
+- Varios nombres de archivo contienen espacios (por ejemplo `landau normal.py`, `simulador .py`, `vort oscilator angular.py`), por lo que se recomienda poner las rutas entre comillas en la terminal.
+- Los datos generados se escriben bajo carpetas como `Simulation data/` o `Vortices/` junto al script que los genera, y las figuras en `figures/`.

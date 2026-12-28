@@ -109,14 +109,16 @@ def main():
     # --------------------------------------
     # CARPETA DE SALIDA
     # --------------------------------------
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    output_dir = os.path.join(BASE_DIR, "Vortices")
-    os.makedirs(output_dir, exist_ok=True)
-    file_path_im = os.path.join(output_dir, "vort_imsingleosc-1.npz")
-    file_path = os.path.join(output_dir, "vort_realsingleosc-1.npz")
+    ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    sys.path.insert(0, ROOT_DIR)
+
+    DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "quantum", "vortices")
+    os.makedirs(DATA_DIR, exist_ok=True)
+    file_path_im = os.path.join(DATA_DIR, "vort_imsingleosc-1.npz")
+    file_path = os.path.join(DATA_DIR, "vort_realsingleosc-1.npz")
 
     print(f"Guardando datos de tiempo imaginario en '{file_path_im}'...")
-    np.savez_compressed(
+    np.savez(
             file_path_im,
             x=x, y=y,Lx=Lx,Ly=Ly,Nx=Nx,Ny=Ny,
             t_snaps=np.array([s[0] for s in snaps_im]),
@@ -125,7 +127,7 @@ def main():
         )
 
     print(f"Guardando datos en '{file_path}'...")
-    np.savez_compressed(
+    np.savez(
             file_path,
             x=x, y=y,Lx=Lx,Ly=Ly,Nx=Nx,Ny=Ny,
             t_snaps=np.array([s[0] for s in snaps]),        # tiempos

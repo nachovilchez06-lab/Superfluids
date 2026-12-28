@@ -1,23 +1,34 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
+import os
 
 
-with open("atractor.txt","r",encoding="utf-8") as file:
-    exec(file.read(),globals())
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "previous_nbody")
+data = np.load(os.path.join(DATA_DIR, "atractor.npz"))
 
-    fig = plt.figure(figsize=(10, 10),dpi=dpi)
+x = data["x"]
+y = data["y"]
+z = data["z"]
+t = data["t"]
+dpi = int(data["dpi"])
+animate = bool(data["animate"])
+frame_step = int(data["frame_step"])
+trail = int(data["trail"])
+
+fig = plt.figure(figsize=(10, 10),dpi=dpi)
 
 
-    ax = fig.add_subplot(1, 1, 1, projection='3d')
+ax = fig.add_subplot(1, 1, 1, projection='3d')
 
-    ax.plot(x, y, z, 'b-', lw=0.8, label='RK4')
-    ax.set_xlabel('x')
-    ax.set_ylabel('y')
-    ax.set_zlabel('z')
-    ax.legend()
-    ax.set_title('Atractor de Lorentz')
-    ax.grid(True, ls=':')
+ax.plot(x, y, z, 'b-', lw=0.8, label='RK4')
+ax.set_xlabel('x')
+ax.set_ylabel('y')
+ax.set_zlabel('z')
+ax.legend()
+ax.set_title('Atractor de Lorentz')
+ax.grid(True, ls=':')
 
 
 

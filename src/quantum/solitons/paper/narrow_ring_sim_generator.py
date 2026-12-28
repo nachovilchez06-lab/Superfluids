@@ -1,7 +1,11 @@
 # Narrow ring generator for the 2D Ising model
 import os
+import sys
 import numpy as np
 import pyfftw
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+sys.path.insert(0, ROOT_DIR)
 from pyfftw.interfaces import numpy_fft as fftw
 from scipy.special import i0, i1, k0, k1
 
@@ -107,13 +111,15 @@ def simular():
     print("Simulación terminada.")
 
     # --- Guardado
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    output_dir = os.path.join(BASE_DIR, "..", "Simulation data")
+    output_dir = os.path.join(
+        ROOT_DIR,
+        "data", "simulation_outputs", "quantum", "solitons", "paper"
+    )
     os.makedirs(output_dir, exist_ok=True)
-    file_path = os.path.normpath(os.path.join(output_dir, "delta_soliton.npz"))
+    file_path = os.path.join(output_dir, "delta_soliton.npz")
 
     print(f"Guardando datos en '{file_path}'...")
-    np.savez_compressed(
+    np.savez(
         file_path,
         psi=psi_array,
         times=times,

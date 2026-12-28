@@ -1,24 +1,22 @@
-# Visualization of the unstable soliton in 2D radial coordinates
+# Visualization of the breather soliton in 2D radial coordinates
 import os
+import sys
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+sys.path.insert(0, ROOT_DIR)
 
 import numpy as np
 from src.tools.grids import Grid2D
 from src.tools.wavefunction import WaveFunction2D
 from src.tools.potentials import FreePotential2D
 from src.tools.animation2d import WavePacketAnimator
-import os
-import numpy as np
 
-BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-ruta = os.path.normpath(os.path.join(BASE_DIR, "..", "Simulation data", "unstablesoliton1.npz"))
-
-print("Ruta:", ruta)
-print("Existe:", os.path.exists(ruta))
+DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "quantum", "solitons", "paper")
 
 def cargar_y_animar():
     # Cargar el archivo comprimido
     print("Cargando datos desde el archivo .npz...")
-    ruta = os.path.join("..", "Simulation data", "breathersoliton1.npz")  # Ajusta la ruta según tu estructura de carpetas
+    ruta = os.path.join(DATA_DIR, "breathersoliton1.npz")
     data = np.load(ruta)
     psi_array = data["psi"]       # Forma: (num_steps+1, Nx, Ny)
     times = data["times"]

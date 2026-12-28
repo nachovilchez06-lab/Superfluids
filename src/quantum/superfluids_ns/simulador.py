@@ -162,9 +162,17 @@ def mostrar_espacio_tiempo(x, y, rho_snaps, t_snaps, x_cut=0.0, zoom=15.0):
 def main():
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
+    SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+    ROOT = os.path.abspath(os.path.join(SCRIPT_DIR, "..", "..", ".."))
 
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    default_path = os.path.join(base_dir, "soliton_brillante_ns.npz")
+    DATA_DIR = os.path.join(ROOT, "data", "simulation_outputs", "quantum", "superfluids_ns")
+    #NPZ_NAME = "soliton_brillante_ns.npz"        # archivo a leer
+    NPZ_NAME="superfluidvortices_NS_pypde.npz"
+    default_path = os.path.join(DATA_DIR, NPZ_NAME)
+
+    FIG_DIR = os.path.join(SCRIPT_DIR, "figures")
+    os.makedirs(FIG_DIR, exist_ok=True)
+    
     #default_path = os.path.join(base_dir, "dipolo_hidro2d.npz")
     file_path = sys.argv[1] if len(sys.argv) > 1 else default_path
 

@@ -2,8 +2,11 @@
 # Guarda un NPZ por cada Gamma
 
 import numpy as np
-import sys,os 
+import sys, os
 import pyfftw
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+sys.path.insert(0, ROOT_DIR)
 
 from src.tools.grids import Grid1D
 from src.tools.wavefunction import WaveFunction1D
@@ -268,13 +271,9 @@ def main():
 # CARPETA DE SALIDA
 # --------------------------------------
 
-        BASE_DIR = os.path.dirname(
-        os.path.abspath(__file__)
-)
-
         output_dir = os.path.join(
-        BASE_DIR,
-        "Simulation data"
+        ROOT_DIR,
+        "data", "simulation_outputs", "quantum", "solitons", "noise"
 )
 
         os.makedirs(
@@ -300,7 +299,7 @@ def main():
         print(f"Guardando Gamma = {Gamma}")
         print(f"Guardando datos en '{file_path}'...")
 
-        np.savez_compressed(
+        np.savez(
 
     file_path,
 

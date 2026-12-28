@@ -1,10 +1,15 @@
 import os
+import sys
 from src.tools.animation2dcompleta import ejecutar_secuencia_completa
+
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+sys.path.insert(0, ROOT_DIR)
+
+DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "quantum", "vortices")
 
 
 def main():
-    base_dir = os.path.dirname(os.path.abspath(__file__))
-    ruta_npz = os.path.join(base_dir, "Vortices", "vort_imsingleosc-1.npz")
+    ruta_npz = os.path.join(DATA_DIR, "vort_realdipoleoscrep-1.npz")
 
     # Abre primero la animación 2D (densidad, fase y flechas)
     # y, al cerrarla, abre la gráfica espacio-tiempo

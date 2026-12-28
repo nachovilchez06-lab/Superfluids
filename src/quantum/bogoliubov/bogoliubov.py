@@ -97,7 +97,7 @@ def main():
   file_path = os.path.normpath(os.path.join(output_dir, "Bogoliubov.npz"))
 
   print(f"Guardando datos en '{file_path}'...")
-  np.savez_compressed(
+  np.savez(
       file_path,
       modos=modos_totales,
       ks=ks,

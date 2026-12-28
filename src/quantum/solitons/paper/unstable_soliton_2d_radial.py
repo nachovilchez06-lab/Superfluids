@@ -93,13 +93,15 @@ def main():
     # ===========================================================
     # 5. GUARDADO DE DATOS
     # ===========================================================
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    output_dir = os.path.join(BASE_DIR, "Simulation data")
+    output_dir = os.path.join(
+        ROOT_DIR,
+        "data", "simulation_outputs", "quantum", "solitons", "paper"
+    )
     os.makedirs(output_dir, exist_ok=True)
     file_path = os.path.join(output_dir, "unstablesoliton1.npz")
 
     print(f"Guardando datos en '{file_path}'...")
-    np.savez_compressed(
+    np.savez(
         file_path,
         psi=psi_array,                 # forma (num_frames, Ny, Nx), complex128
         times=times,

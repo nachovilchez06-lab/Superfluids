@@ -7,7 +7,9 @@ from src.tools.splistepsfourier import SplitStep2DSolver
 from src.tools.grids import Grid2D
 from src.tools.wavefunction import WaveFunction2D
 from src.tools.potentials import FreePotential2D
-from .stationarysoliton_1 import soliton
+from stationarysoliton_1 import soliton
+
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 
 pyfftw.config.NUM_THREADS = 8
 pyfftw.interfaces.cache.enable()
@@ -87,13 +89,15 @@ def main():
     # ===========================================================
     # 5. GUARDADO DE DATOS
     # ===========================================================
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    output_dir = os.path.join(BASE_DIR, "Simulation data")
+    output_dir = os.path.join(
+        ROOT_DIR,
+        "data", "simulation_outputs", "quantum", "solitons", "paper"
+    )
     os.makedirs(output_dir, exist_ok=True)
     file_path = os.path.join(output_dir, "breathersoliton1.npz")
 
     print(f"Guardando datos en '{file_path}'...")
-    np.savez_compressed(
+    np.savez(
         file_path,
         psi=np.array(psi_series),      # forma (num_frames, Ny, Nx), complex128
         times=np.array(times),

@@ -42,10 +42,10 @@ class StrangStep1DSolver:
         """Compute the effective potential including the nonlinear term."""
         density=np.abs(psi)**2
         if self.dealias and self.g != 0.0:
-            density_k=fftw.fft(density,workers=self.workers)
+            density_k=fftw.fft(density)
             density_k*=self.dealias_mask
             
-            density=fftw.ifft(density_k,workers=self.workers).real
+            density=fftw.ifft(density_k).real
         return self.V + self.g * density - self.mu
     def step(self, wavefunction: WaveFunction1D) -> WaveFunction1D:
         psi = wavefunction.psi.copy()
@@ -60,15 +60,11 @@ class StrangStep1DSolver:
         psi *= self.U_V
 
         # Full kinetic step
-        psi_k = fftw.fft(
-            psi, workers=self.workers
-        )
+        psi_k = fftw.fft(psi)
 
         psi_k *= self.U_T
 
-        psi = fftw.ifft(
-            psi_k, workers=self.workers
-        )
+        psi = fftw.ifft(psi_k)
 
         # Second half-step: updated nonlinearity
         V_eff = self.effective_potential(psi)
@@ -131,14 +127,12 @@ class StrangStep2DSolver:
         if self.dealias and self.g != 0.0:
 
             density_k = fftw.fft2(
-                density, workers=self.workers
-            )
+                density            )
 
             density_k *= self.dealias_mask
 
             density = fftw.ifft2(
-                density_k, workers=self.workers
-            ).real
+                density_k            ).real
 
         return self.V + self.g * density - self.mu
      
@@ -156,14 +150,12 @@ class StrangStep2DSolver:
 
         # Full kinetic step
         psi_k = fftw.fft2(
-            psi, workers=self.workers
-        )
+            psi        )
 
         psi_k *= self.U_T
 
         psi = fftw.ifft2(
-            psi_k, workers=self.workers
-        )
+            psi_k        )
 
         # Second half-step
         V_eff = self.effective_potential(psi)
@@ -184,7 +176,7 @@ class StrangStep2DSolver:
     # ----------------------------------
     def energy(self, wavefunction):
         psi = wavefunction.psi
-        psi_k = fftw.fft2(psi, workers=self.workers)
+        psi_k = fftw.fft2(psi)
 
         kinetic = np.sum(self.T_k * np.abs(psi_k)**2) / psi.size
         potential = np.sum(self.V * np.abs(psi)**2)
@@ -284,14 +276,12 @@ class StrangStep3DSolver:
         if self.dealias and self.g != 0.0:
 
             density_k = fftw.fftn(
-                density, workers=self.workers
-            )
+                density            )
 
             density_k *= self.dealias_mask
 
             density = fftw.ifftn(
-                density_k, workers=self.workers
-            ).real
+                density_k            ).real
 
         return self.V + self.g * density - self.mu
 
@@ -310,14 +300,12 @@ class StrangStep3DSolver:
 
         # Full kinetic step
         psi_k = fftw.fftn(
-            psi, workers=self.workers
-        )
+            psi        )
 
         psi_k *= self.U_T
 
         psi = fftw.ifftn(
-            psi_k, workers=self.workers
-        )
+            psi_k        )
 
         # Second half-step
         V_eff = self.effective_potential(psi)

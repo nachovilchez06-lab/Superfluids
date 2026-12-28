@@ -11,7 +11,9 @@ from matplotlib import animation
 # -----------------------------------------------------------
 # Lectura del npz
 # -----------------------------------------------------------
-ruta = os.path.join("..","..", "Simulation data", "schro_oscuro_v2.0_g2.0_osc_strang.npz")
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "quantum", "solitons", "dark")
+ruta = os.path.join(DATA_DIR, "schro_oscuro_g2.0_osc.npz")
 d = np.load(ruta)
 x, t, psi, V = d["x"], d["t"], d["psi"], d["V"]
 g, L = float(d["g"]), float(d["L"])

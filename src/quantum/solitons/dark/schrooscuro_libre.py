@@ -11,22 +11,10 @@ from matplotlib import animation
 # -----------------------------------------------------------
 # Lectura del npz
 # -----------------------------------------------------------
-
-
-print(os.getcwd())
-
-print(os.listdir(".."))
-print(os.listdir("../.."))
-ruta_carpeta = os.path.join("..", "..", "Simulation data")
-
-print(os.listdir(ruta_carpeta))
-print(os.getcwd())
-ruta = os.path.join("..","..", "Simulation data", "schro_oscuro_v2.0_g2.0_libre_strang.npz")
-print(os.path.abspath(ruta))
-print(os.path.exists(ruta))
+ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))))
+DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "quantum", "solitons", "dark")
+ruta = os.path.join(DATA_DIR, "schro_oscuro_g2.0_libre.npz")
 d = np.load(ruta)
-print(os.path.abspath(ruta))
-print(os.path.exists(ruta))
 x, t, psi, V = d["x"], d["t"], d["psi"], d["V"]
 g, L = float(d["g"]), float(d["L"])
 n = min(len(t), len(psi))                  # por si t y psi difieren en un frame

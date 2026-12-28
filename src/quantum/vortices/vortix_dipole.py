@@ -65,7 +65,7 @@ def main():
     # CONDICIONES INICIALES
     # --------------------------------------
     x1,x2=d/2.0, -d/2.0
-    a1,a2=1.0,-2.0 # Cargas de los vórtices
+    a1,a2=-1.0,1.0 # Cargas de los vórtices
     r1=np.hypot(x-x1,y)
     r2=np.hypot(x-x2,y)
 
@@ -74,8 +74,8 @@ def main():
     psi0=np.sqrt(n0)*amplitude*np.exp(1j*phase)
     N_target=np.sum(np.abs(psi0)**2)*dx*dy      # nº de partículas a mantener (sin raíz)
 
-    #V=FreePotential2D()
-    V=HarmonicPotential2D()
+    V=FreePotential2D()
+    #V=HarmonicPotential2D()
     V_arr=V.evaluate(grid)                      # potencial como array (o escalar)
     T_k=0.5*(grid.K_x**2+grid.K_y**2)           # energía cinética en k (ħ=m=1)
 
@@ -111,14 +111,16 @@ def main():
     # --------------------------------------
     # CARPETA DE SALIDA
     # --------------------------------------
-    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-    output_dir = os.path.join(BASE_DIR, "Vortices")
-    os.makedirs(output_dir, exist_ok=True)
-    file_path_im = os.path.join(output_dir, "vort_imdipoleosc+1-2.npz")
-    file_path = os.path.join(output_dir, "vort_realdipoleosc+1-2.npz")
+    ROOT_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+    sys.path.insert(0, ROOT_DIR)
+
+    DATA_DIR = os.path.join(ROOT_DIR, "data", "simulation_outputs", "quantum", "vortices")
+    os.makedirs(DATA_DIR, exist_ok=True)
+    file_path_im = os.path.join(DATA_DIR, "vort_imdipolefreeanti.npz")
+    file_path = os.path.join(DATA_DIR, "vort_realdipolefreeanti.npz")
 
     print(f"Guardando datos de tiempo imaginario en '{file_path_im}'...")
-    np.savez_compressed(
+    np.savez(
             file_path_im,
             x=x, y=y,Lx=Lx,Ly=Ly,Nx=Nx,Ny=Ny,
             t_snaps=np.array([s[0] for s in snaps_im]),
@@ -127,7 +129,7 @@ def main():
         )
 
     print(f"Guardando datos en '{file_path}'...")
-    np.savez_compressed(
+    np.savez(
             file_path,
             x=x, y=y,Lx=Lx,Ly=Ly,Nx=Nx,Ny=Ny,
             t_snaps=np.array([s[0] for s in snaps]),        # tiempos

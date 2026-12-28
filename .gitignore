@@ -1,26 +1,26 @@
-# Data files - large binary simulation outputs
-data/simulation_outputs/**/*.npz
-data/simulation_outputs/**/*.txt
+cd ~/Superfluidos
+cat << 'EOF' > .gitignore
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
 
-# Python cache
-**/__pycache__/
-*.pyc
-*.pyo
-
-# Virtual environment
+# Virtual environments
 .venv/
-venv/
-env/
 
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
+# Datos pesados y simulaciones
+data/
+*.npz
+*.npy
+*.mp4
+*.gif
 
-# Jupyter notebooks checkpoints
-.ipynb_checkpoints/
-
-# OS
+# Archivos del sistema
 .DS_Store
 Thumbs.db
+EOF
